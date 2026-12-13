@@ -7,6 +7,7 @@ A complete, reproducible **QNX Neutrino RTOS 8.0 (`x86_64`)** port, patch series
 - **Toolchain:** QNX SDP 8.0 `qcc` / `q++` `12.2.0` (`gcc_ntox86_64` / `gcc_ntox86_64_gpp`), CMake, Ninja
 - **Target Execution Environment:** `qemu-system-x86_64` (`1 GB` RAM, `2` vCPUs, `--enable-kvm --cpu host`, `mkqnximage`)
 - **Live Codelab & Benchmark Site:** [`https://JeedimetlaCharan704.github.io/nng-qnx/`](https://JeedimetlaCharan704.github.io/nng-qnx/)
+- **Demo Video (YouTube):** [`https://youtu.be/Rt_MYjbfRr8`](https://youtu.be/Rt_MYjbfRr8)
 
 ---
 

@@ -1,0 +1,32 @@
+From efcd9814a2a0a9c36511fd6adef89f2d7f5bb11a Mon Sep 17 00:00:00 2001
+From: root <root@LAPTOP-QU7SIEBA.localdomain>
+Date: Sun, 13 Dec 2026 12:26:58 +0000
+Subject: [PATCH 2/5] posix/ipc: unlink stale socket files when connect returns
+ ENOENT on QNX
+
+---
+ src/platform/posix/posix_ipclisten.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/platform/posix/posix_ipclisten.c b/src/platform/posix/posix_ipclisten.c
+index 3a2b400..682a68c 100644
+--- a/src/platform/posix/posix_ipclisten.c
++++ b/src/platform/posix/posix_ipclisten.c
+@@ -212,6 +212,14 @@ ipc_remove_stale(const char *path)
+ 	if (connect(fd, (void *) &sa, sizeof(sa)) < 0) {
+ 		if (errno == ECONNREFUSED) {
+ 			(void) unlink(path);
++		} else if (errno == ENOENT) {
++			/* On QNX io-sock, connect() to a stale AF_UNIX socket
++			 * whose listener exited can fail with ENOENT even
++			 * though the socket file remains on disk. */
++			struct stat st;
++			if ((lstat(path, &st) == 0) && S_ISSOCK(st.st_mode)) {
++				(void) unlink(path);
++			}
+ 		}
+ 	}
+ 	(void) close(fd);
+-- 
+2.53.0
+

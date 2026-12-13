@@ -1,0 +1,28 @@
+From d707dd23fa8c2742ea4173f0d787f688c27a3a5a Mon Sep 17 00:00:00 2001
+From: root <root@LAPTOP-QU7SIEBA.localdomain>
+Date: Sun, 13 Dec 2026 12:32:57 +0000
+Subject: [PATCH 5/5] posix/peerid: return NNG_ENOTSUP when LOCAL_PEERCRED
+ fails with ENOTCONN on socketpair
+
+---
+ src/platform/posix/posix_peerid.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/platform/posix/posix_peerid.c b/src/platform/posix/posix_peerid.c
+index 0ce9d6b..a609782 100644
+--- a/src/platform/posix/posix_peerid.c
++++ b/src/platform/posix/posix_peerid.c
+@@ -90,6 +90,10 @@ nni_posix_peerid(int fd, int *euid, int *egid, int *prid, int *znid)
+ 	struct xucred xu;
+ 	socklen_t     len = sizeof(xu);
+ 	if (getsockopt(fd, SOL_LOCAL, LOCAL_PEERCRED, &xu, &len) != 0) {
++		if ((errno == ENOTCONN) || (errno == ENOPROTOOPT) ||
++		    (errno == EOPNOTSUPP)) {
++			return (NNG_ENOTSUP);
++		}
+ 		return (nni_plat_errno(errno));
+ 	}
+ 	*euid = xu.cr_uid;
+-- 
+2.53.0
+

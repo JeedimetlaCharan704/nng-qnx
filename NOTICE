@@ -1,0 +1,16 @@
+Upstream Attribution & License Notice
+====================================
+
+This repository provides a QNX Neutrino RTOS (SDP 8.0) porting layer, patches,
+CMake toolchain configuration, real-time benchmark suite, reproducible QEMU scripts,
+and codelab documentation for NNG (nanomsg-next-gen).
+
+Upstream Project:
+  Name:     NNG (nanomsg-next-gen)
+  URL:      https://github.com/nanomsg/nng
+  Commit:   a19fd17 (NNG 2.2.0-dev)
+  License:  MIT License (https://github.com/nanomsg/nng/blob/main/LICENSE.txt)
+  Copyright Staysail Systems, Inc. and NNG contributors.
+
+All patches in patches/ are released under the MIT License to remain fully
+compatible with upstream nanomsg/nng.

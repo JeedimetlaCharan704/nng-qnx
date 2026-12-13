@@ -1,0 +1,722 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+=== RUN bus_test ===
+Test bus send drop stats...                     [ OK ]
+Test bus stats...                               [ OK ]
+Test bus identity...                            [ OK ]
+Test bus star...                                [ OK ]
+Test bus device...                              [ OK ]
+Test bus validate peer...                       [ OK ]
+Test bus no context...                          [ OK ]
+Test bus poll read...                           [ OK ]
+Test bus poll write...                          [ OK ]
+Test bus send no pipes...                       [ OK ]
+Test bus send flood...                          [ OK ]
+Test bus recv cancel...                         [ OK ]
+Test bus close recv abort...                    [ OK ]
+Test bus aio stopped...                         [ OK ]
+Test bus aio canceled...                        [ OK ]
+Test bus recv buf option...                     [ OK ]
+Test bus send buf option...                     [ OK ]
+Test bus cooked...                              [ OK ]
+Test bug1247...                                 [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (bus_test)
+=== RUN pair0_test ===
+Test pair0 identity...                          [ OK ]
+Test pair0 cooked...                            [ OK ]
+Test pair0 faithful...                          [ OK ]
+Test pair0 back pressure...                     [ OK ]
+Test pair0 send no peer...                      [ OK ]
+Test pair0 raw exchange...                      [ OK ]
+Test pair0 send stopped aio...                  [ OK ]
+Test pair0 send canceled aio...                 [ OK ]
+Test pair0 recv stopped aio...                  [ OK ]
+Test pair0 recv canceled aio...                 [ OK ]
+Test pair0 raw...                               [ OK ]
+Test pair0 validate peer...                     [ OK ]
+Test pair0 no context...                        [ OK ]
+Test pair0 send buffer...                       [ OK ]
+Test pair0 recv buffer...                       [ OK ]
+Test pair0 poll readable...                     [ OK ]
+Test pair0 poll writable...                     [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (pair0_test)
+=== RUN pair1_test ===
+Test pair1 mono identity...                     [ OK ]
+Test pair1 mono cooked...                       [ OK ]
+Test pair1 mono faithful...                     [ OK ]
+Test pair1 mono back pressure...                [ OK ]
+Test pair1 send no peer...                      [ OK ]
+Test pair1 mono raw exchange...                 [ OK ]
+Test pair1 mono raw header...                   [ OK ]
+Test pair1 send stopped aio...                  [ OK ]
+Test pair1 send canceled aio...                 [ OK ]
+Test pair1 recv stopped aio...                  [ OK ]
+Test pair1 recv canceled aio...                 [ OK ]
+Test pair1 raw...                               [ OK ]
+Test pair1 ttl...                               [ OK ]
+Test pair1 validate peer...                     [ OK ]
+Test pair1 recv no header...                    [ OK ]
+Test pair1 recv garbage...                      [ OK ]
+Test pair1 no context...                        [ OK ]
+Test pair1 send buffer...                       [ OK ]
+Test pair1 recv buffer...                       [ OK ]
+Test pair1 poll readable...                     [ OK ]
+Test pair1 poll writable...                     [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (pair1_test)
+=== RUN pair1_poly_test ===
+Test pair1 poly identity...                     [ OK ]
+Test pair1 poly best effort...                  [ OK ]
+Test pair1 poly cooked...                       [ OK ]
+Test pair1 poly default...                      [ OK ]
+Test pair1 poly recv no header...               [ OK ]
+Test pair1 poly recv garbage...                 [ OK ]
+Test pair1 poly ttl...                          [ OK ]
+Test pair1 poly close abort...                  [ OK ]
+Test pair1 poly validate peer...                [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (pair1_poly_test)
+=== RUN pull_test ===
+Test pull stats...                              [ OK ]
+Test pull identity...                           [ OK ]
+Test pull cannot send...                        [ OK ]
+Test pull no context...                         [ OK ]
+Test pull not writeable...                      [ OK ]
+Test pull poll readable...                      [ OK ]
+Test pull close pending...                      [ OK ]
+Test pull validate peer...                      [ OK ]
+Test pull recv aio stopped...                   [ OK ]
+Test pull recv aio canceled...                  [ OK ]
+Test pull close recv...                         [ OK ]
+Test pull recv nonblock...                      [ OK ]
+Test pull recv abort...                         [ OK ]
+Test pull cooked...                             [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (pull_test)
+=== RUN push_test ===
+Test push stats...                              [ OK ]
+Test push identity...                           [ OK ]
+Test push cannot recv...                        [ OK ]
+Test push no context...                         [ OK ]
+Test push not readable...                       [ OK ]
+Test push poll writable...                      [ OK ]
+Test push poll buffered...                      [ OK ]
+Test push poll truncate...                      [ OK ]
+Test push validate peer...                      [ OK ]
+Test push send aio stopped...                   [ OK ]
+Test push close send...                         [ OK ]
+Test push send nonblock...                      [ OK ]
+Test push send timeout...                       [ OK ]
+Test push send cancel...                        [ OK ]
+Test push send late buffered...                 [ OK ]
+Test push send late unbuffered...               [ OK ]
+Test push cooked...                             [ OK ]
+Test push load balance buffered...              [ OK ]
+Test push load balance unbuffered...            [ OK ]
+Test push send buffer...                        [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (push_test)
+=== RUN pub_test ===
+Test pub identity...                            [ OK ]
+Test pub cannot recv...                         [ OK ]
+Test put no context...                          [ OK ]
+Test pub not readable...                        [ OK ]
+Test pub poll writeable...                      [ OK ]
+Test pub validate peer...                       
+socket#1:
+        id                              1
+        protocol                        "pub"
+        dialers                         0
+        listeners                       1
+        pipes                           0
+        reject                          1
+        tx_msgs                         0 msgs
+        rx_msgs                         0 msgs
+        tx_bytes                        0 bytes
+        rx_bytes                        0 bytes
+        tx_direct                       0 msgs
+        tx_discard                      0 msgs
+        tx_queued                       0 msgs
+        tx_buf_size                     16 msgs
+
+socket#2:
+        id                              2
+        protocol                        "pub"
+        dialers                         1
+        listeners                       0
+        pipes                           0
+        reject                          1
+        tx_msgs                         0 msgs
+        rx_msgs                         0 msgs
+        tx_bytes                        0 bytes
+        rx_bytes                        0 bytes
+        tx_direct                       0 msgs
+        tx_discard                      0 msgs
+        tx_queued                       0 msgs
+        tx_buf_size                     16 msgs
+
+listener#1:
+        id                              1
+        socket                          1
+        pipes                           0
+        accept                          1
+        disconnect                      0
+        canceled                        0
+        other                           0
+        timeout                         0
+        proto                           0
+        auth                            0
+        oom                             0
+        reject                          1
+
+dialer#1:
+        id                              1
+        socket                          2
+        pipes                           0
+        connect                         1
+        refused                         0
+        disconnect                      0
+        canceled                        0
+        other                           0
+        timeout                         0
+        proto                           0
+        auth                            0
+        oom                             0
+        reject                          1
+[ OK ]
+Test pub send queued...                         
+socket#1:
+        id                              1
+        protocol                        "pub"
+        dialers                         0
+        listeners                       1
+        pipes                           1
+        reject                          0
+        tx_msgs                         4 msgs
+        rx_msgs                         0 msgs
+        tx_bytes                        35 bytes
+        rx_bytes                        0 bytes
+        tx_direct                       4 msgs
+        tx_discard                      0 msgs
+        tx_queued                       0 msgs
+        tx_buf_size                     10 msgs
+[ OK ]
+Test pub send no pipes...                       
+socket#1:
+        id                              1
+        protocol                        "pub"
+        dialers                         0
+        listeners                       0
+        pipes                           0
+        reject                          0
+        tx_msgs                         2 msgs
+        rx_msgs                         0 msgs
+        tx_bytes                        12 bytes
+        rx_bytes                        0 bytes
+        tx_direct                       0 msgs
+        tx_discard                      2 msgs
+        tx_queued                       0 msgs
+        tx_buf_size                     16 msgs
+[ OK ]
+Test pub send buf option...                     [ OK ]
+Test pub cooked...                              [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (pub_test)
+=== RUN sub_test ===
+Test sub identity...                            [ OK ]
+Test sub cannot send...                         [ OK ]
+Test sub context cannot send...                 [ OK ]
+Test sub not writeable...                       [ OK ]
+Test sub poll readable...                       [ OK ]
+Test sub validate peer...                       [ OK ]
+Test sub recv late...                           [ OK ]
+Test sub recv ctx closed...                     [ OK ]
+Test sub recv aio ctx stopped...                [ OK ]
+Test sub recv aio ctx canceled...               [ OK ]
+Test sub close context recv...                  [ OK ]
+Test sub context recv nonblock...               [ OK ]
+Test sub context recv abort...                  [ OK ]
+Test sub recv buf option...                     [ OK ]
+Test sub subscribe option...                    [ OK ]
+Test sub unsubscribe option...                  [ OK ]
+Test sub prefer new option...                   [ OK ]
+Test sub drop new...                            [ OK ]
+Test sub drop old...                            [ OK ]
+Test sub filter...                              [ OK ]
+Test sub multi context...                       [ OK ]
+Test sub cooked...                              [ OK ]
+Test sub wrong protocol...                      [ OK ]
+Test sub closed socket...                       [ OK ]
+Test sub stats...                               [ OK ]
+Test sub stats subscriptions...                 [ OK ]
+Test sub stats contexts...                      [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (sub_test)
+=== RUN xsub_test ===
+Test xsub identity...                           [ OK ]
+Test xsub cannot send...                        [ OK ]
+Test xsub not writeable...                      [ OK ]
+Test xsub poll readable...                      [ OK ]
+Test xsub validate peer...                      [ OK ]
+Test xsub recv late...                          [ OK ]
+Test xsub recv closed...                        [ OK ]
+Test xsub close recv...                         [ OK ]
+Test xsub recv nonblock...                      [ OK ]
+Test xsub recv buf option...                    [ OK ]
+Test xsub subscribe option...                   [ OK ]
+Test xsub unsubscribe option...                 [ OK ]
+Test xsub no context...                         [ OK ]
+Test xsub raw...                                [ OK ]
+Test xsub recv aio stopped...                   [ OK ]
+Test xsub recv aio canceled...                  [ OK ]
+Test xsub close during recv ...                 [ OK ]
+Test xsub close during pipe recv...             [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (xsub_test)
+=== RUN req_test ===
+Test req stats...                               [ OK ]
+Test req identity...                            [ OK ]
+Test req ttl option...                          [ OK ]
+Test req resend option...                       [ OK ]
+Test req resend tick option...                  [ OK ]
+Test req recv bad state...                      [ OK ]
+Test req recv garbage...                        [ OK ]
+Test req rep exchange...                        [ OK ]
+Test req resend...                              [ OK ]
+Test req resend disconnect...                   [ OK ]
+Test req disconnect no retry...                 [ OK ]
+Test req disconnect abort...                    [ OK ]
+Test req resend reconnect...                    [ OK ]
+Test req cancel...                              [ OK ]
+Test req cancel abort recv...                   [ OK ]
+Test req cancel post recv...                    [ OK ]
+Test req poll writable...                       [ OK ]
+Test req poll contention...                     [ OK ]
+Test req poll multi pipe...                     [ OK ]
+Test req poll readable...                       [ OK ]
+Test req context send queued...                 [ OK ]
+Test req context send close...                  [ OK ]
+Test req context send abort...                  [ OK ]
+Test req context send twice...                  [ OK ]
+Test req context send recv abort...             [ OK ]
+Test req context recv close socket...           [ OK ]
+Test req context recv nonblock...               [ OK ]
+Test req context send nonblock...               [ OK ]
+Test req validate peer...                       [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (req_test)
+=== RUN rep_test ===
+Test rep ttl stats...                           [ OK ]
+Test rep identity...                            [ OK ]
+Test rep send bad state...                      [ OK ]
+Test rep poll readable...                       [ OK ]
+Test rep poll writable...                       [ OK ]
+Test rep validate peer...                       [ OK ]
+Test rep huge send...                           [ OK ]
+Test rep huge send socket...                    [ OK ]
+Test rep double recv...                         [ OK ]
+Test rep send nonblock...                       [ OK ]
+Test rep close pipe before send...              [ OK ]
+Test rep close pipe during send...              [ OK ]
+Test rep recv aio ctx stopped...                [ OK ]
+Test rep recv aio ctx canceled...               [ OK ]
+Test rep close pipe context send...             [ OK ]
+Test rep close context send...                  [ OK ]
+Test rep close recv...                          [ OK ]
+Test rep close recv cb...                       [ OK ]
+Test rep context send nonblock...               [ OK ]
+Test rep context send nonblock 2...             [ OK ]
+Test rep context recv nonblock...               [ OK ]
+Test rep recv garbage...                        [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (rep_test)
+=== RUN xrep_test ===
+Test xrep identity...                           [ OK ]
+Test xrep raw...                                [ OK ]
+Test xrep no context...                         [ OK ]
+Test xrep poll readable...                      [ OK ]
+Test xrep poll writable...                      [ OK ]
+Test xrep validate peer...                      [ OK ]
+Test xrep close pipe before send...             [ OK ]
+Test xrep close pipe during send...             [ OK ]
+Test xrep close during recv...                  [ OK ]
+Test xrep recv aio stopped...                   [ OK ]
+Test xrep recv aio canceled...                  [ OK ]
+Test xrep send no header...                     [ OK ]
+Test xrep recv garbage...                       [ OK ]
+Test xrep ttl option...                         [ OK ]
+Test xrep ttl drop...                           [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (xrep_test)
+=== RUN xreq_test ===
+Test xreq identity...                           [ OK ]
+Test xreq raw...                                [ OK ]
+Test xreq no context...                         [ OK ]
+Test xreq poll readable...                      [ OK ]
+Test xreq poll writable...                      [ OK ]
+Test xreq validate peer...                      [ OK ]
+Test xreq recv aio stopped...                   [ OK ]
+Test xreq send aio canceled...                  [ OK ]
+Test xreq recv garbage...                       [ OK ]
+Test xreq recv header...                        [ OK ]
+Test xreq close during recv...                  [ OK ]
+Test xreq close pipe during send...             [ OK ]
+Test xreq ttl option...                         [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (xreq_test)
+=== RUN reqstress_test ===
+Test req stress...                              [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (reqstress_test)
+=== RUN respond_test ===
+Test respond identity...                        [ OK ]
+Test respond send bad state...                  [ OK ]
+Test respond poll readable...                   [ OK ]
+Test respond poll writable...                   [ OK ]
+Test respond validate peer...                   [ OK ]
+Test respond double recv...                     [ OK ]
+Test respond close pipe before send...          [ OK ]
+Test respond close pipe during send...          [ OK ]
+Test respond recv aio ctx stopped...            [ OK ]
+Test respond recv aio ctx canceled...           [ OK ]
+Test respond close pipe context send...         [ OK ]
+Test respond close context send...              [ OK ]
+Test respond context send nonblock...           [ OK ]
+Test respond context recv nonblock...           [ OK ]
+Test respond recv garbage...                    [ OK ]
+Test respond ttl option...                      [ OK ]
+Test respond ttl drop...                        [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (respond_test)
+=== RUN survey_test ===
+Test survey send drop stats...                  [ OK ]
+Test survey stats...                            [ OK ]
+Test survey identity...                         [ OK ]
+Test survey ttl option...                       [ OK ]
+Test survey survey time option...               [ OK ]
+Test survey recv bad state...                   [ OK ]
+Test survey recv garbage...                     [ OK ]
+Test survey respondent exchange...              [ OK ]
+Test survey cancel...                           [ OK ]
+Test survey cancel abort recv...                [ OK ]
+Test survey cancel post recv...                 [ OK ]
+Test survey poll writable...                    [ OK ]
+Test survey poll readable...                    [ OK ]
+Test survey context recv close socket...        [ OK ]
+Test survey context recv nonblock...            [ OK ]
+Test survey context send nonblock...            [ OK ]
+Test survey context send recv msg...            [ OK ]
+Test survey timeout...                          [ OK ]
+Test survey send best effort...                 [ OK ]
+Test survey context multi...                    [ OK ]
+Test survey validate peer...                    [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (survey_test)
+=== RUN xrespond_test ===
+Test xrespond identity...                       [ OK ]
+Test xrespond raw...                            [ OK ]
+Test xrespond no context...                     [ OK ]
+Test xrespond poll readable...                  [ OK ]
+Test xrespond poll writable...                  [ OK ]
+Test xrespond validate peer...                  [ OK ]
+Test xrespond close pipe before send...         [ OK ]
+Test xrespond close pipe during send...         [ OK ]
+Test xrespond close during recv...              [ OK ]
+Test xrespond recv aio stopped...               [ OK ]
+Test xrespond recv aio canceled...              [ OK ]
+Test xrespond send no header...                 [ OK ]
+Test xrespond recv garbage...                   [ OK ]
+Test xrespond ttl option...                     [ OK ]
+Test xrespond ttl drop...                       [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (xrespond_test)
+=== RUN xsurvey_test ===
+Test xsurvey no peer stats...                   [ OK ]
+Test xsurvey identity...                        [ OK ]
+Test xsurvey raw...                             [ OK ]
+Test xsurvey no context...                      [ OK ]
+Test xsurvey poll readable...                   [ OK ]
+Test xsurvey poll writable...                   [ OK ]
+Test xsurvey validate peer...                   [ OK ]
+Test xsurvey recv aio stopped...                [ OK ]
+Test xsurvey recv garbage...                    [ OK ]
+Test xsurvey recv header...                     [ OK ]
+Test xsurvey close during recv...               [ OK ]
+Test xsurvey close pipe during send...          [ OK ]
+Test xsurvey ttl option...                      [ OK ]
+Test xsurvey broadcast...                       [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (xsurvey_test)
+=== RUN sockfd_test ===
+Test socket connect fail...                     [ OK ]
+Test socket malformed address...                [ OK ]
+Test socket listen...                           [ OK ]
+Test socket accept...                           [ SKIPPED ]
+  sockfd_test.c:92: no socketpair... skipped
+Test socket accept multi...                     [ SKIPPED ]
+  sockfd_test.c:134: no socketpair... skipped
+Test socket accept queued...                    [ SKIPPED ]
+  sockfd_test.c:195: no socketpair... skipped
+Test socket exchange...                         [ SKIPPED ]
+  sockfd_test.c:226: no socketpair... skipped
+Test socket exchange late...                    [ SKIPPED ]
+  sockfd_test.c:257: no socketpair... skipped
+Test socket recv max...                         [ SKIPPED ]
+  sockfd_test.c:302: no socketpair... skipped
+Test socket reserved length bits...             [ SKIPPED ]
+  sockfd_test.c:422: no socketpair... skipped
+Test socket exchange large...                   [ SKIPPED ]
+  sockfd_test.c:367: no socketpair... skipped
+Test socket close pending...                    [ SKIPPED ]
+  sockfd_test.c:389: no socketpair... skipped
+Test socket close peer...                       [ SKIPPED ]
+  sockfd_test.c:444: no socketpair... skipped
+Test socket listener no port...                 [ SKIPPED ]
+  sockfd_test.c:468: no socketpair... skipped
+Test socket pipe address...                     [ SKIPPED ]
+  sockfd_test.c:508: no socketpair... skipped
+Test socket pipe peer id...                     [ SKIPPED ]
+  sockfd_test.c:564: no socketpair... skipped
+Test socket listen full...                      [ SKIPPED ]
+  sockfd_test.c:603: no socketpair... skipped
+Test socket bad fd type...                      [ SKIPPED ]
+  sockfd_test.c:620: no socketpair... skipped
+Test socket invalid fd...                       [ SKIPPED ]
+  sockfd_test.c:637: no socketpair... skipped
+Test socket dev zero...                         [ SKIPPED ]
+  sockfd_test.c:657: no socketpair... skipped
+SUCCESS: No unit tests have failed.
+RESULT: PASS (sockfd_test)
+=== RUN inproc_test ===
+Test inproc conn refused...                     [ OK ]
+Test inproc dialer cancel...                    [ OK ]
+Test inproc dialer closed...                    [ OK ]
+Test inproc duplicate listen...                 [ OK ]
+Test inproc listener cancel...                  [ OK ]
+Test inproc listener closed...                  [ OK ]
+Test inproc listen accept...                    [ OK ]
+Test inproc exchange...                         [ OK ]
+Test inproc pipe id...                          [ OK ]
+Test inproc huge msg...                         RESULT: FAIL (inproc_test) rc=124
+=== RUN ipc_test ===
+Test ipc path too long...                       [ OK ]
+Test ipc dialer perms...                        [ OK ]
+Test ipc dialer props...                        [ OK ]
+Test ipc listener perms...                      [ OK ]
+Test ipc listener owner group...                [ OK ]
+Test ipc listener props...                      [ OK ]
+Test ipc ping pong...                           [ OK ]
+Test ipc ping pong many...                      [ OK ]
+Test ipc huge msg...                            [ OK ]
+Test ipc recv max...                            [ OK ]
+Test ipc connect refused...                     [ OK ]
+Test ipc connect blocking...                    [ OK ]
+Test ipc connect blocking accept...             [ OK ]
+Test ipc listen cleanup stale...                [ FAILED ]
+  ipc_test.c:533: nng_listen(s0, addr, NULL, 0): expected success, got Address in use (10)... failed
+Test ipc listen duplicate...                    [ OK ]
+Test ipc canceled connection output...          [ OK ]
+Test unix listen duplicate...                   [ SKIPPED ]
+  ipc_test.c:583: Not Windows AF_UNIX... skipped
+Test ipc listen accept cancel...                [ OK ]
+Test ipc abstract sockets...                    [ SKIPPED ]
+  ipc_test.c:615: No abstract sockets... skipped
+Test ipc abstract auto-bind...                  [ SKIPPED ]
+  ipc_test.c:631: No abstract sockets... skipped
+Test ipc abstract name too long...              [ SKIPPED ]
+  ipc_test.c:656: No abstract sockets... skipped
+Test ipc abstract embedded null...              [ SKIPPED ]
+  ipc_test.c:696: No abstract sockets... skipped
+Test ipc unix scheme...                         [ OK ]
+Test ipc winpipe scheme...                      [ SKIPPED ]
+  ipc_test.c:801: Not Windows... skipped
+Test ipc peer id...                             [ OK ]
+Test ipc security descriptor...                 [ OK ]
+Test ipc close during traffic...                [ OK ]
+FAILED: 1 of 27 unit tests has failed.
+RESULT: FAIL (ipc_test) rc=1
+=== RUN tcp_test ===
+Test tcp conn refused...                        [ OK ]
+Test tcp dialer cancel...                       [ OK ]
+Test tcp dialer closed...                       [ OK ]
+Test tcp duplicate listen...                    [ OK ]
+Test tcp listener cancel...                     [ OK ]
+Test tcp listener closed...                     [ OK ]
+Test tcp listen accept...                       [ OK ]
+Test tcp exchange...                            [ OK ]
+Test tcp pipe id...                             [ OK ]
+Test tcp huge msg...                            RESULT: FAIL (tcp_test) rc=124
+=== RUN udp_tran_test ===
+Test udp wild card connect fail...              [ OK ]
+Test udp wild card bind...                      [ OK ]
+Test udp port zero bind...                      [ OK ]
+Test udp local address connect...               [ OK ]
+Test udp pipe self address...                   [ OK ]
+Test udp non-local address...                   [ OK ]
+Test udp malformed address...                   [ OK ]
+Test udp recv max...                            [ OK ]
+Test udp recv copy...                           [ OK ]
+Test udp multi send recv...                     [ OK ]
+Test udp multi small burst...                   [NOTICE]: 12:24:03.361: UDP: required pass rate 0.50
+[NOTICE]: 12:24:03.362: To change pass rate, set $NNG_UDP_PASS_RATE to percentage of packets that must be received.
+[NOTICE]: 12:24:04.312: UDP: Packet loss: 0.00 (got 800 of 800)
+
+[ OK ]
+Test udp crush...                               [ OK ]
+Test udp pipe...                                [ OK ]
+Test udp max peers...                           [ OK ]
+Test udp connection tunables...                 [ OK ]
+Test udp reconnect dialer...                    [ OK ]
+Test udp stats...                               
+socket#1:
+        id                              1
+        protocol                        "pair1"
+        dialers                         0
+        listeners                       1
+        pipes                           1
+        reject                          0
+        tx_msgs                         50 msgs
+        rx_msgs                         50 msgs
+        tx_bytes                        4750 bytes
+        rx_bytes                        4750 bytes
+        poly                            false
+        raw                             false
+        mismatch                        0
+        already                         0
+        ttl_drop                        0 msgs
+        tx_drop                         0 msgs
+        rx_malformed                    0 msgs
+
+listener#1:
+        id                              1
+        socket                          1
+        pipes                           1
+        accept                          1
+        disconnect                      0
+        canceled                        0
+        other                           0
+        timeout                         0
+        proto                           0
+        auth                            0
+        oom                             0
+        reject                          0
+        rcv_max                         65000 bytes
+        copy_max                        100 bytes
+        rcv_copy                        50 msgs
+        rcv_nocopy                      0 msgs
+        rcv_toobig                      0 msgs
+        rcv_nomatch                     0 msgs
+        rcv_nobuf                       0 msgs
+        snd_toobig                      0 msgs
+        snd_nobuf                       0 msgs
+        peer_max                        1024 msgs
+        peer_reject                     0 msgs
+        timer_wakes                     1
+
+socket#2:
+        id                              2
+        protocol                        "pair1"
+        dialers                         1
+        listeners                       0
+        pipes                           1
+        reject                          0
+        tx_msgs                         50 msgs
+        rx_msgs                         50 msgs
+        tx_bytes                        4750 bytes
+        rx_bytes                        4750 bytes
+        poly                            false
+        raw                             false
+        mismatch                        0
+        already                         0
+        ttl_drop                        0 msgs
+        tx_drop                         0 msgs
+        rx_malformed                    0 msgs
+
+dialer#1:
+        id                              1
+        socket                          2
+        pipes                           1
+        connect                         1
+        refused                         0
+        disconnect                      0
+        canceled                        0
+        other                           0
+        timeout                         0
+        proto                           0
+        auth                            0
+        oom                             0
+        reject                          0
+        rcv_max                         65000 bytes
+        copy_max                        100 bytes
+        rcv_copy                        50 msgs
+        rcv_nocopy                      0 msgs
+        rcv_toobig                      0 msgs
+        rcv_nomatch                     0 msgs
+        rcv_nobuf                       0 msgs
+        snd_toobig                      0 msgs
+        snd_nobuf                       0 msgs
+        peer_max                        1024 msgs
+        peer_reject                     0 msgs
+
+pipe#105215092:
+        id                              105215092
+        socket                          1
+        rx_msgs                         0 msgs
+        tx_msgs                         0 msgs
+        rx_bytes                        0 bytes
+        tx_bytes                        0 bytes
+        listener                        1
+
+pipe#105215091:
+        id                              105215091
+        socket                          2
+        rx_msgs                         0 msgs
+        tx_msgs                         0 msgs
+        rx_bytes                        0 bytes
+        tx_bytes                        0 bytes
+        dialer                          1
+[ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (udp_tran_test)
+=== RUN udp_wire_test ===
+Test udp keepalive while receiving...           [ OK ]
+Test udp wire bad headers...                    [ OK ]
+Test udp wire data lengths...                   [ OK ]
+Test udp wire data before receive...            [ OK ]
+Test udp wire closed receive...                 [ OK ]
+Test udp wire stopped receive...                [ OK ]
+Test udp wire bad refresh and type...           [ OK ]
+Test udp wire handshake loss...                 [ OK ]
+Test udp wire handshake timeout...              [ OK ]
+Test udp wire expiry before retry...            [ OK ]
+Test udp wire reconnect...                      [ OK ]
+Test udp wire retry after timeout...            [ OK ]
+Test udp wire negotiated refresh...             [ OK ]
+Test udp wire initial expiry...                 [ OK ]
+Test udp wire refreshed expiry...               [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (udp_wire_test)
+=== RUN ws_test ===
+Test ws dialer bind...                          [ OK ]
+Test ws url path filters...                     [ OK ]
+Test ws redirects...                            [ OK ]
+Test ws tree listener...                        [ OK ]
+Test ws wild card port...                       [ OK ]
+Test ws wild card host...                       [ OK ]
+Test ws empty host...                           [ OK ]
+Test ws recv max...                             [ OK ]
+Test ws no tls...                               [ OK ]
+Test ws conn refused...                         [ OK ]
+Test ws dialer cancel...                        [ OK ]
+Test ws dialer closed...                        [ OK ]
+Test ws duplicate listen...                     [ OK ]
+Test ws listener cancel...                      [ OK ]
+Test ws listener closed...                      [ OK ]
+Test ws listen accept...                        [ OK ]
+Test ws exchange...                             [ OK ]
+Test ws pipe id...                              [ OK ]
+Test ws huge msg...                             RESULT: FAIL (ws_test) rc=124

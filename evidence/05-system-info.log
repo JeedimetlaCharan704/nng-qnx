@@ -1,0 +1,30 @@
+=== TIMESTAMP ===
+2026-12-13T12:39:03Z
+=== HOST ===
+Linux LAPTOP-QU7SIEBA 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+=== QNX TOOLCHAIN ===
+cc: targets available in /root/qnx800/host/linux/x86_64/etc/qcc:
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntox86_64_gpp
+=== QNX TARGET ===
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:846MB/1023MB BootTime:Dec 13 12:16:38 UTC 2026
+Processes: 21, Threads: 125
+Processor1: 721582 Intel 686 F6M186S3 2496MHz FPU 
+Processor2: 721582 Intel 686 F6M186S3 2496MHz FPU 
+=== UPSTREAM PINNED COMMIT ===
+a19fd17 fix(core): prevent nng_msg_insert from overwriting existing body data (#2412)
+=== PATCH SERIES ===
+d707dd2 posix/peerid: return NNG_ENOTSUP when LOCAL_PEERCRED fails with ENOTCONN on socketpair
+09e66dc posix/rand: buffer /dev/urandom reads for microkernel IPC efficiency
+8b4577c posix/udp: validate INET/INET6 destination address before send
+efcd981 posix/ipc: unlink stale socket files when connect returns ENOENT on QNX
+90cf937 cmake: fix QNX 8.0 libsocket, libc pthread, and AF_INET6 probes

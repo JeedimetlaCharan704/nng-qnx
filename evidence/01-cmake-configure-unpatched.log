@@ -1,0 +1,118 @@
+-- The C compiler identification is QCC 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /root/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- This is a prerelease.
+-- Configuring for NNG version 2.2.0-dev
+-- Performing Test NNG_HIDDEN_VISIBILITY
+-- Performing Test NNG_HIDDEN_VISIBILITY - Success
+-- Looking for strlcpy
+-- Looking for strlcpy - found
+-- Looking for strnlen
+-- Looking for strnlen - found
+-- Looking for strcasecmp
+-- Looking for strcasecmp - found
+-- Looking for strncasecmp
+-- Looking for strncasecmp - found
+-- Looking for localtime_r
+-- Looking for localtime_r - found
+-- Looking for syslog
+-- Looking for syslog - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test NNG_HAVE_GNU_STRERROR_R
+-- Performing Test NNG_HAVE_GNU_STRERROR_R - Failed
+-- Looking for lockf
+-- Looking for lockf - found
+-- Looking for flock
+-- Looking for flock - found
+-- Looking for getentropy
+-- Looking for getentropy - not found
+-- Looking for getrandom
+-- Looking for getrandom - not found
+-- Looking for arc4random_buf
+-- Looking for arc4random_buf - not found
+-- Looking for recvmsg
+-- Looking for recvmsg - not found
+-- Looking for sendmsg
+-- Looking for sendmsg - not found
+-- Looking for clock_gettime
+-- Looking for clock_gettime - found
+-- Looking for sem_wait in pthread
+-- Looking for sem_wait in pthread - not found
+-- Looking for pthread_atfork in pthread
+-- Looking for pthread_atfork in pthread - not found
+-- Looking for pthread_set_name_np in pthread
+-- Looking for pthread_set_name_np in pthread - not found
+-- Looking for pthread_setname_np in pthread
+-- Looking for pthread_setname_np in pthread - not found
+-- Looking for gethostbyname in nsl
+-- Looking for gethostbyname in nsl - not found
+-- Looking for socket in socket
+-- Looking for socket in socket - found
+-- Looking for __atomic_load_1 in atomic
+-- Looking for __atomic_load_1 in atomic - found
+-- Looking for AF_UNIX
+-- Looking for AF_UNIX - found
+-- Looking for backtrace_symbols_fd
+-- Looking for backtrace_symbols_fd - not found
+-- Performing Test NNG_HAVE_MSG_CONTROL
+-- Performing Test NNG_HAVE_MSG_CONTROL - Success
+-- Looking for eventfd
+-- Looking for eventfd - not found
+-- Looking for kqueue
+-- Looking for kqueue - not found
+-- Looking for epoll_create
+-- Looking for epoll_create - not found
+-- Looking for epoll_create1
+-- Looking for epoll_create1 - not found
+-- Looking for poll
+-- Looking for poll - found
+-- Looking for select
+-- Looking for select - found
+-- Looking for getpeereid
+-- Looking for getpeereid - not found
+-- Looking for SO_PEERCRED
+-- Looking for SO_PEERCRED - not found
+-- Performing Test NNG_HAVE_SOCKPEERCRED
+-- Performing Test NNG_HAVE_SOCKPEERCRED - Failed
+-- Looking for LOCAL_PEERCRED
+-- Looking for LOCAL_PEERCRED - found
+-- Looking for LOCAL_PEERPID
+-- Looking for LOCAL_PEERPID - not found
+-- Looking for getpeerucred
+-- Looking for getpeerucred - not found
+-- Looking for atomic_flag_test_and_set
+-- Looking for atomic_flag_test_and_set - found
+-- Looking for socketpair
+-- Looking for socketpair - not found
+-- Looking for AF_INET6
+-- Looking for AF_INET6 - not found
+-- Looking for AF_INET6
+-- Looking for AF_INET6 - not found
+-- Looking for timespec_get
+-- Looking for timespec_get - not found
+-- Looking for getentropy
+-- Looking for getentropy - not found
+-- Using poll for multiplexing I/O.
+-- Test http_client_interop_test disabled (unconfigured)
+-- Looking for nl_langinfo
+-- Looking for nl_langinfo - found
+-- The CXX compiler identification is QCC 12.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /root/qnx800/host/linux/x86_64/usr/bin/q++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (10.9s)
+-- Generating done (0.1s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    NNG_ENABLE_TOOLS
+
+
+-- Build files have been written to: /root/workspace/build-nng-qnx

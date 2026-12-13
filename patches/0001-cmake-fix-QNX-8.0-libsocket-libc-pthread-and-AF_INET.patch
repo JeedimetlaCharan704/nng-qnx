@@ -1,0 +1,91 @@
+From 90cf937361a65b1826cb3eadae42839a3f5e50cd Mon Sep 17 00:00:00 2001
+From: root <root@LAPTOP-QU7SIEBA.localdomain>
+Date: Sun, 13 Dec 2026 12:26:58 +0000
+Subject: [PATCH 1/5] cmake: fix QNX 8.0 libsocket, libc pthread, and AF_INET6
+ probes
+
+---
+ CMakeLists.txt                    |  2 ++
+ src/platform/posix/CMakeLists.txt | 36 +++++++++++++++++++++----------
+ 2 files changed, 27 insertions(+), 11 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index f90d778..f7ffde8 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -340,7 +340,9 @@ elseif (CMAKE_SYSTEM_NAME MATCHES "QNX")
+     add_definitions(-D__EXT_BSD)
+     add_definitions(-D_QNX_SOURCE)
+     add_definitions(-DNNG_PLATFORM_QNX)
++    list(APPEND CMAKE_REQUIRED_DEFINITIONS -D__EXT_BSD -D_QNX_SOURCE)
+     set(NNG_PLATFORM_POSIX ON)
++    set(NNG_PLATFORM_QNX ON)
+ 
+ else ()
+     message(AUTHOR_WARNING "WARNING: This platform may not be supported: ${CMAKE_SYSTEM_NAME}")
+diff --git a/src/platform/posix/CMakeLists.txt b/src/platform/posix/CMakeLists.txt
+index 89e32d3..81d6762 100644
+--- a/src/platform/posix/CMakeLists.txt
++++ b/src/platform/posix/CMakeLists.txt
+@@ -43,6 +43,20 @@ if (NNG_PLATFORM_POSIX)
+         nng_defines(NNG_HAVE_GNU_STRERROR_R)
+     endif ()
+ 
++    if (NNG_PLATFORM_SUNOS)
++        nng_defines(NNG_HAVE_SOCKETPAIR)
++        nng_check_lib(nsl gethostbyname NNG_HAVE_LIBNSL)
++        nng_check_lib(socket socket NNG_HAVE_LIBSOCKET)
++    else()
++        nng_check_lib(nsl gethostbyname NNG_HAVE_LIBNSL)
++        nng_check_lib(socket socket NNG_HAVE_LIBSOCKET)
++    endif()
++
++    cmake_push_check_state()
++    if (NNG_HAVE_LIBSOCKET)
++        list(APPEND CMAKE_REQUIRED_LIBRARIES socket)
++    endif()
++
+     nng_check_func(lockf NNG_HAVE_LOCKF)
+     nng_check_func(flock NNG_HAVE_FLOCK)
+     nng_check_func(getentropy NNG_HAVE_GETENTROPY)
+@@ -57,17 +71,16 @@ if (NNG_PLATFORM_POSIX)
+     else()
+         nng_check_lib(rt clock_gettime NNG_HAVE_CLOCK_GETTIME)
+     endif()
+-    nng_check_lib(pthread sem_wait NNG_HAVE_SEMAPHORE_PTHREAD)
+-    nng_check_lib(pthread pthread_atfork NNG_HAVE_PTHREAD_ATFORK_PTHREAD)
+-    nng_check_lib(pthread pthread_set_name_np NNG_HAVE_PTHREAD_SET_NAME_NP)
+-    nng_check_lib(pthread pthread_setname_np NNG_HAVE_PTHREAD_SETNAME_NP)
+-    if (NNG_PLATFORM_SUNOS)
+-        nng_defines(NNG_HAVE_SOCKETPAIR)
+-        nng_check_lib(nsl gethostbyname NNG_HAVE_LIBNSL)
+-        nng_check_lib(socket socket NNG_HAVE_LIBSOCKET)
++    if (CMAKE_HAVE_LIBC_PTHREAD)
++        nng_check_func(sem_wait NNG_HAVE_SEMAPHORE_PTHREAD)
++        nng_check_func(pthread_atfork NNG_HAVE_PTHREAD_ATFORK_PTHREAD)
++        nng_check_func(pthread_set_name_np NNG_HAVE_PTHREAD_SET_NAME_NP)
++        nng_check_func(pthread_setname_np NNG_HAVE_PTHREAD_SETNAME_NP)
+     else()
+-        nng_check_lib(nsl gethostbyname NNG_HAVE_LIBNSL)
+-        nng_check_lib(socket socket NNG_HAVE_LIBSOCKET)
++        nng_check_lib(pthread sem_wait NNG_HAVE_SEMAPHORE_PTHREAD)
++        nng_check_lib(pthread pthread_atfork NNG_HAVE_PTHREAD_ATFORK_PTHREAD)
++        nng_check_lib(pthread pthread_set_name_np NNG_HAVE_PTHREAD_SET_NAME_NP)
++        nng_check_lib(pthread pthread_setname_np NNG_HAVE_PTHREAD_SETNAME_NP)
+     endif()
+ 
+     # GCC needs libatomic on some architectures (e.g. ARM) because the
+@@ -98,8 +111,9 @@ if (NNG_PLATFORM_POSIX)
+     nng_check_sym(getpeerucred ucred.h NNG_HAVE_GETPEERUCRED)
+     nng_check_sym(atomic_flag_test_and_set stdatomic.h NNG_HAVE_STDATOMIC)
+     nng_check_sym(socketpair sys/socket.h NNG_HAVE_SOCKETPAIR)
+-    nng_check_sym(AF_INET6 netinet/in.h NNG_HAVE_INET6)
++    nng_check_sym(AF_INET6 "sys/socket.h;netinet/in.h" NNG_HAVE_INET6)
+     nng_check_sym(AF_INET6 netinet6/in6.h NNG_HAVE_INET6_BSD)
++    cmake_pop_check_state()
+     nng_check_sym(timespec_get time.h NNG_HAVE_TIMESPEC_GET)
+     nng_check_sym(getentropy sys/random.h NNG_HAVE_SYS_RANDOM)
+ 
+-- 
+2.53.0
+

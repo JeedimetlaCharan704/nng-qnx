@@ -1,0 +1,1 @@
+/root/workspace/hello_qnx/hello_qnx: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=dc2114194f57bd45a911d15b7d8b9de5, with debug_info, not stripped

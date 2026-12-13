@@ -1,0 +1,8 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+System: QNX 8.0.0 2026/10/30-09:10:05EDT (x86pc)
+CLOCK_MONOTONIC resolution: 0.001000000 s
+Hello from QNX 8.0 in QEMU!

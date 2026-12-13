@@ -1,0 +1,575 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+=== RUN aio_test ===
+Test sleep...                                   [ OK ]
+Test sleep timeout...                           [ OK ]
+Test sleep fini...                              [ OK ]
+Test sleep fini many...                         [ OK ]
+Test insane nio...                              [ OK ]
+Test provider cancel...                         [ OK ]
+Test consumer cancel...                         [ OK ]
+Test traffic...                                 [ OK ]
+Test explicit timeout...                        [ OK ]
+Test explicit expire...                         [ OK ]
+Test inherited timeout...                       [ OK ]
+Test zero timeout...                            [ OK ]
+Test aio reap...                                [ OK ]
+Test sleep loop...                              [ OK ]
+Test sleep cancel...                            [ OK ]
+Test aio busy...                                [ OK ]
+Test aio stopped direct recv...                 [ OK ]
+Test aio stopped direct send...                 [ OK ]
+Test aio stopped started recv...                [ OK ]
+Test aio stopped started recv sync...           [ OK ]
+Test aio deferred recv stop...                  [ OK ]
+Test aio stopped buffered recv...               [ OK ]
+Test aio finish before stop...                  [ OK ]
+Test aio sleep reset finish stop race...        [ OK ]
+Test scatter gather too many...                 [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (aio_test)
+=== RUN args_test ===
+Test simple options...                          [ OK ]
+Test long options...                            [ OK ]
+Test separator flag...                          [ OK ]
+Test no options...                              [ OK ]
+Test attached short...                          [ OK ]
+Test attached long equals...                    [ OK ]
+Test attached long colon...                     [ OK ]
+Test bad short...                               [ OK ]
+Test bad long...                                [ OK ]
+Test arg only...                                [ OK ]
+Test options mixed long short...                [ OK ]
+Test ambiguous options...                       [ OK ]
+Test missing argument...                        [ OK ]
+Test no clustering...                           [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (args_test)
+=== RUN base64_test ===
+Test encode...                                  [ OK ]
+Test decode...                                  [ OK ]
+Test decode_non_ascii...                        [ OK ]
+Test overflow...                                [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (base64_test)
+=== RUN buf_size_test ===
+Test buffer options...                          [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (buf_size_test)
+=== RUN device_test ===
+Test device not cooked...                       [ OK ]
+Test device incompatible...                     [ OK ]
+Test device aio failure keeps sockets...        [ OK ]
+Test device aio duplicate busy...               [ OK ]
+Test device forward...                          [ OK ]
+Test device reflect...                          [ OK ]
+Test device aio...                              [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (device_test)
+=== RUN errors_test ===
+Test known errors...                            [ OK ]
+Test unknown errors...                          [ OK ]
+Test system errors...                           [ OK ]
+Test error message lifetime...                  [ OK ]
+Test concurrent errors...                       [ OK ]
+Test error cache lifecycle...                   [ OK ]
+Test error cache allocation failure...          [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (errors_test)
+=== RUN files_test ===
+Test permissions...                             [ SKIPPED ]
+  files_test.c:71: Cannot test permissions as root... skipped
+Test directory names...                         [ OK ]
+Test create file absent dir...                  [ OK ]
+Test cannot read missing file...                [ OK ]
+Test delete missing file...                     [ OK ]
+Test walk missing dir...                        [ OK ]
+Test walk directory...                          [ OK ]
+Test file contents...                           [ OK ]
+Test empty files...                             [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (files_test)
+=== RUN http_client_test ===
+Test http client request response...            [ OK ]
+Test http client hijack stream...               [ OK ]
+Test http client transact...                    [ OK ]
+Test http client invalid content length...      [ OK ]
+Test http client content length ows...          [ OK ]
+Test http client reuse...                       [ OK ]
+Test http client timeout...                     [ OK ]
+Test http client chunked...                     [ OK ]
+Test http client chunked size overflow...       [ OK ]
+Test http client chunked alloc overflow...      [ OK ]
+Test http chunk parser extensions...            [ OK ]
+Test http chunk parser max size...              [ OK ]
+Test http chunk parser bad data crlf...         [ OK ]
+Test http chunk parser bad extension...         [ OK ]
+Test http chunk parser bad trailer...           [ OK ]
+Test http chunk parser uppercase hex...         [ OK ]
+Test http chunk parser partial data...          [ OK ]
+Test http chunk parser bad length...            [ OK ]
+Test http chunk parser bad newline...           [ OK ]
+Test http chunk parser bad initial...           [ OK ]
+Test http chunk parser bad trailer cr...        [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (http_client_test)
+=== RUN http_server_test ===
+Test server basic...                            [ OK ]
+Test server empty uri query...                  [ OK ]
+Test server unix...                             [ OK ]
+Test server unix invalid URL...                 [ OK ]
+Test server static binary...                    [ OK ]
+Test server canonify...                         [ OK ]
+Test server head...                             [ OK ]
+Test server 404...                              [ OK ]
+Test server authoritiative form...              [ OK ]
+Test server bad canonify...                     [ OK ]
+Test server bad request target...               [ OK ]
+Test server bad version...                      [ OK ]
+Test server missing host...                     [ OK ]
+Test server wrong method...                     [ OK ]
+Test server method too long...                  [ OK ]
+Test server uri too long...                     [ OK ]
+Test server header too long...                  [ OK ]
+Test server many headers...                     [ OK ]
+Test server pipelined requests...               [ OK ]
+Test server invalid utf...                      [ OK ]
+Test server post handler...                     [ OK ]
+Test server transfer encoding...                [ OK ]
+Test server bad content length...               [ OK ]
+Test server bad content length closes...        [ OK ]
+Test server get redirect...                     [ OK ]
+Test server default redirect...                 [ OK ]
+Test server tree redirect...                    [ OK ]
+Test server post redirect...                    [ OK ]
+Test server post echo tree...                   [ OK ]
+Test server address checks...                   [ OK ]
+Test server error page...                       [ OK ]
+Test server multiple trees...                   [ OK ]
+Test server serve directory...                  [ OK ]
+Test server directory bad request target...     [ OK ]
+Test server serve index...                      [ OK ]
+Test server plain text...                       [ OK ]
+Test server file parameters...                  [ OK ]
+Test server index not post...                   [ OK ]
+Test server subdir index...                     [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (http_server_test)
+=== RUN id_test ===
+Test basic...                                   [ OK ]
+Test random...                                  [ OK ]
+Test collision...                               [ OK ]
+Test empty...                                   [ OK ]
+Test not found...                               [ OK ]
+Test resize...                                  [ OK ]
+Test dynamic...                                 [ OK ]
+Test set out of range...                        [ OK ]
+Test stress...                                  [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (id_test)
+=== RUN idhash_test ===
+Test id basic...                                [ OK ]
+Test id random...                               [ OK ]
+Test id collision...                            [ OK ]
+Test id empty...                                [ OK ]
+Test not found...                               [ OK ]
+Test id resize...                               [ OK ]
+Test id dynamic...                              [ OK ]
+Test id set out of range...                     [ OK ]
+Test id visit...                                [ OK ]
+Test id visit out of range...                   [ OK ]
+Test id stress...                               [ OK ]
+Test id alloc long long...                      [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (idhash_test)
+=== RUN init_test ===
+Test init parameter...                          [ OK ]
+Test init called...                             [ OK ]
+Test init zero resolvers...                     [ OK ]
+Test init one task thread...                    [ OK ]
+Test init too many task threads...              [ OK ]
+Test init no expire thread...                   [ OK ]
+Test init too many expire threads...            [ OK ]
+Test init no poller thread...                   [ OK ]
+Test init too many poller threads...            [ OK ]
+Test init repeated...                           [ OK ]
+Test init concurrent...                         [ OK ]
+Test init allocation failures...                [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (init_test)
+=== RUN ipc_stream_test ===
+Test ipc stream...                              [ OK ]
+Test unix stream...                             [ OK ]
+Test winpipe stream...                          [ SKIPPED ]
+  ipc_stream_test.c:147: Not Windows... skipped
+Test ipc no connect...                          [ OK ]
+Test ipc socket activation...                   [ OK ]
+Test ipc socket activation busy...              [ OK ]
+Test ipc socket activation closed...            [ OK ]
+Test ipc socket activation wrong family...      [ OK ]
+Test ipc socket activation bogus fd...          [ OK ]
+Test ipc socket activation bad arg...           [ OK ]
+Test ipc stream iov exceeds INT_MAX...          [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (ipc_stream_test)
+=== RUN list_test ===
+Test list empty...                              [ OK ]
+Test list add one...                            [ OK ]
+Test list add two...                            [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (list_test)
+=== RUN lmq_test ===
+Test lmq resize full power of two...            [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (lmq_test)
+=== RUN log_test ===
+Test log stderr...                              [DEBUG ]: 12:19:14.571: NNG-DATE: Date changed to 2026-12-13, TZ is +0000
+[INFO  ]: 12:19:14.570: something wicked
+[ERROR ]: 12:19:14.571: This is an error message
+[WARN  ]: 12:19:14.571: This is a warning message
+[NOTICE]: 12:19:14.571: This is a notice message
+[INFO  ]: 12:19:14.571: This is an info message
+[DEBUG ]: 12:19:14.572: This is a debug message
+[NOTICE]: 12:19:14.572: TESTMSG: This notice has a msg id
+[ERROR ]: 12:19:14.572: MONO: Uncolored messages
+[ERROR ]: 12:19:14.573: MONO: Also uncolored messages
+[NONE  ]: 12:19:14.573: WTF: This should be NONE
+[ OK ]
+Test log priority...                            [ OK ]
+Test log facility...                            [ OK ]
+Test log null logger...                         [ OK ]
+Test log system logger...                       [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (log_test)
+=== RUN message_test ===
+Test msg option...                              [ OK ]
+Test msg empty...                               [ OK ]
+Test msg append body...                         [ OK ]
+Test msg append header...                       [ OK ]
+Test msg insert body...                         [ OK ]
+Test msg insert header...                       [ OK ]
+Test msg trim body...                           [ OK ]
+Test msg trim header...                         [ OK ]
+Test msg chop body...                           [ OK ]
+Test msg chop header...                         [ OK ]
+Test msg clear body...                          [ OK ]
+Test msg clear header...                        [ OK ]
+Test msg pipe...                                [ OK ]
+Test msg reallocate...                          [ OK ]
+Test msg large...                               [ OK ]
+Test msg dup...                                 [ OK ]
+Test msg dup pipe...                            [ OK ]
+Test msg body u16...                            [ OK ]
+Test msg header u16...                          [ OK ]
+Test msg header u32...                          [ OK ]
+Test msg body u32...                            [ OK ]
+Test msg header u32...                          [ OK ]
+Test msg body u32...                            [ OK ]
+Test msg header u32...                          [ OK ]
+Test msg capacity...                            [ OK ]
+Test msg reserve...                             [ OK ]
+Test msg insert preserves data...               [ OK ]
+Test msg insert stress...                       [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (message_test)
+=== RUN msgqueue_test ===
+Test msgq resize shrink wraps get...            [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (msgqueue_test)
+=== RUN multistress_test ===
+Test multi stress...                            RESULT: FAIL (multistress_test) rc=124
+=== RUN nonblock_test ===
+Test nonblocking...                             [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (nonblock_test)
+=== RUN pipe_test ===
+Test pipe msg id...                             [ OK ]
+Test pipe dialer scheme...                      [ OK ]
+Test pipe listener scheme...                    [ OK ]
+Test pipe reconnect...                          [ OK ]
+Test pipe reject...                             [ OK ]
+Test pipe invalid...                            [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (pipe_test)
+=== RUN platform_test ===
+Test sleep...                                   [ OK ]
+Test clock...                                   [ OK ]
+Test mutex...                                   [ OK ]
+Test thread...                                  [ OK ]
+Test cond var...                                [ OK ]
+Test cond wake...                               [ OK ]
+Test cond until...                              [ OK ]
+Test random...                                  [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (platform_test)
+=== RUN posix_ipcwinsec_test ===
+Test ipc security descriptor...                 [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (posix_ipcwinsec_test)
+=== RUN reconnect_stress_test ===
+Test reconnect stress respondent...             [ OK ]
+Test reconnect stress surveyor...               [ OK ]
+Test reconnect stress rep...                    [ OK ]
+Test reconnect stress req...                    [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (reconnect_stress_test)
+=== RUN reconnect_test ===
+Test dial before listen...                      [ OK ]
+Test reconnect...                               [ OK ]
+Test reconnect back-off zero...                 [ OK ]
+Test reconnect pipe...                          [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (reconnect_test)
+=== RUN resolver_test ===
+Test resolve google dns...                      [ OK ]
+Test resolve hostname too long...               [ OK ]
+Test resolve numeric addr...                    [ OK ]
+Test resolve numeric v6...                      [ OK ]
+Test resolve service names...                   [ OK ]
+Test resolve localhost v4...                    [ OK ]
+Test resolve localhost unspecified...           [ OK ]
+Test resolve null passive...                    [ OK ]
+Test resolve null not passive...                [ OK ]
+Test resolve bad family...                      [ OK ]
+Test resolve aio stopped...                     [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (resolver_test)
+=== RUN scalability_test ===
+Test scalability...                             [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (scalability_test)
+=== RUN sha1_test ===
+Test sha1...                                    [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (sha1_test)
+=== RUN sock_test ===
+Test recv timeout...                            [ OK ]
+Test recv non-block...                          [ OK ]
+Test send timeout...                            [ OK ]
+Test send non-block...                          [ OK ]
+Test socket base...                             [ OK ]
+Test send recv...                               [ OK ]
+Test send recv zero length...                   [ OK ]
+Test connection refused...                      [ OK ]
+Test late connection...                         [ OK ]
+Test address busy...                            [ OK ]
+Test bad url...                                 [ OK ]
+Test endpoint url...                            [ OK ]
+Test listener options...                        [ OK ]
+Test listener create url...                     [ OK ]
+Test listen url...                              [ OK ]
+Test dialer options...                          [ OK ]
+Test dialer create url...                       [ OK ]
+Test dial url...                                [ OK ]
+Test timeout options...                         [ OK ]
+Test size options...                            [ OK ]
+Test endpoint absent options...                 [ OK ]
+Test endpoint types...                          [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (sock_test)
+=== RUN sockaddr_test ===
+Test nng_sockaddr_ipc...                        [ OK ]
+Test nng_sockaddr_abstract...                   [ OK ]
+Test nng_sockaddr_inproc...                     [ OK ]
+Test nng_sockaddr_in...                         [ OK ]
+Test nng_sockaddr_in6...                        [ OK ]
+Test nng_sockaddr_in6 v4 mapped...              [ OK ]
+Test nng_sockaddr_in6 link local...             [ OK ]
+Test nng_sockaddr_in6 zero...                   [ OK ]
+Test nng_sockaddr_in6 subnet...                 [ OK ]
+Test nng_sockaddr families unequal...           [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (sockaddr_test)
+=== RUN stats_test ===
+Test socket stats...                            [ OK ]
+Test dump stats...                              
+socket#1:
+        id                              1
+        protocol                        "pair1"
+        dialers                         0
+        listeners                       1
+        pipes                           1
+        reject                          0
+        tx_msgs                         1 msgs
+        rx_msgs                         0 msgs
+        tx_bytes                        5 bytes
+        rx_bytes                        0 bytes
+        poly                            false
+        raw                             false
+        mismatch                        0
+        already                         0
+        ttl_drop                        0 msgs
+        tx_drop                         0 msgs
+        rx_malformed                    0 msgs
+
+socket#2:
+        id                              2
+        protocol                        "pair1"
+        dialers                         1
+        listeners                       0
+        pipes                           1
+        reject                          0
+        tx_msgs                         0 msgs
+        rx_msgs                         1 msgs
+        tx_bytes                        0 bytes
+        rx_bytes                        5 bytes
+        poly                            false
+        raw                             false
+        mismatch                        0
+        already                         0
+        ttl_drop                        0 msgs
+        tx_drop                         0 msgs
+        rx_malformed                    0 msgs
+
+listener#1:
+        id                              1
+        socket                          1
+        pipes                           1
+        accept                          1
+        disconnect                      0
+        canceled                        0
+        other                           0
+        timeout                         0
+        proto                           0
+        auth                            0
+        oom                             0
+        reject                          0
+
+dialer#1:
+        id                              1
+        socket                          2
+        pipes                           1
+        connect                         1
+        refused                         0
+        disconnect                      0
+        canceled                        0
+        other                           0
+        timeout                         0
+        proto                           0
+        auth                            0
+        oom                             0
+        reject                          0
+
+pipe#1326446627:
+        id                              1326446627
+        socket                          1
+        rx_msgs                         0 msgs
+        tx_msgs                         0 msgs
+        rx_bytes                        0 bytes
+        tx_bytes                        0 bytes
+        listener                        1
+
+pipe#1326446626:
+        id                              1326446626
+        socket                          2
+        rx_msgs                         0 msgs
+        tx_msgs                         0 msgs
+        rx_bytes                        0 bytes
+        tx_bytes                        0 bytes
+        dialer                          1
+[ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (stats_test)
+=== RUN synch_test ===
+Test mutex lock unlock...                       [ OK ]
+Test mutex lock block...                        [ OK ]
+Test cv wake...                                 [ OK ]
+Test cv timeout...                              [ OK ]
+Test cv poll...                                 [ OK ]
+Test cv timeout no thread...                    [ OK ]
+Test cv wake only one...                        [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (synch_test)
+=== RUN tcp_stream_test ===
+Test tcp stream...                              [ OK ]
+Test tcp listen accept cancel...                [ OK ]
+Test tcp listen port zero not bound...          [ OK ]
+Test tcp listen empty address...                [ OK ]
+Test tcp socket activation...                   [ OK ]
+Test tcp socket activation busy...              [ OK ]
+Test tcp socket activation closed...            [ OK ]
+Test tcp socket activation wrong family...      [ OK ]
+Test tcp socket activation bogus fd...          [ OK ]
+Test tcp socket activation bad arg...           [ OK ]
+Test tcp dialer bind...                         [ OK ]
+Test tcp stream iov exceeds INT_MAX...          [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (tcp_stream_test)
+=== RUN udp_test ===
+Test udp pair...                                [ OK ]
+Test udp receive errors...                      [ OK ]
+Test udp scatter gather...                      [ OK ]
+Test udp send recv multi...                     [ OK ]
+Test udp send no address...                     [ OK ]
+Test udp send ipc address...                    [ FAILED ]
+  udp_test.c:386: rv == NNG_EADDRINVAL || rv == NNG_ENOTSUP... failed
+Test udp bogus bind...                          [ OK ]
+Test udp duplicate bind...                      [ OK ]
+Test udp multicast membership...                [ OK ]
+Test udp multicast send recv...                 [ OK ]
+Test udp send v6 from v4...                     [ OK ]
+FAILED: 1 of 11 unit tests has failed.
+RESULT: FAIL (udp_test) rc=1
+=== RUN url_test ===
+Test url host...                                [ OK ]
+Test url http unix...                           [ OK ]
+Test url winpipe...                             [ OK ]
+Test url host too long...                       [ OK ]
+Test url host port...                           [ OK ]
+Test url host port path...                      [ OK ]
+Test url user info...                           [ OK ]
+Test url path query param...                    [ OK ]
+Test url query param anchor...                  [ OK ]
+Test url path anchor...                         [ OK ]
+Test url anchor...                              [ OK ]
+Test url query param...                         [ OK ]
+Test url v6 host...                             [ OK ]
+Test url v6 host port...                        [ OK ]
+Test url v6 host port path...                   [ OK ]
+Test url tcp port...                            [ OK ]
+Test url bare ws...                             [ OK ]
+Test url clone...                               [ OK ]
+Test url clone long...                          [ OK ]
+Test url clone path url...                      [ OK ]
+Test url ssh...                                 [ OK ]
+Test url bad scheme...                          [ OK ]
+Test url bad v6...                              [ OK ]
+Test url canonify...                            [ OK ]
+Test url path resolve...                        [ OK ]
+Test url query info pass...                     [ OK ]
+Test url missing port...                        [ OK ]
+Test url unknown service...                     [ OK ]
+Test url duplicate userinfo...                  [ OK ]
+Test url bad utf8...                            [ OK ]
+Test url good utf8...                           [ OK ]
+Test url decode...                              [ OK ]
+Test url huge...                                [ OK ]
+Test url huge parts...                          [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (url_test)
+=== RUN websocket_test ===
+Test websocket stream wildcard...               [ OK ]
+Test websocket conn properties...               [ OK ]
+Test websocket fragmentation...                 [ OK ]
+Test websocket text mode...                     [ OK ]
+Test websocket text rejected...                 [ OK ]
+Test websocket frame limit...                   [ OK ]
+Test websocket send cancel cleanup...           [ OK ]
+Test websocket listener pending cleanup...      [ OK ]
+Test websocket listener reply after close...    [ OK ]
+Test websocket listener failed reply wake...    [ OK ]
+Test websocket dialer pending cleanup...        [ OK ]
+Test websocket dialer multiple pending cleanup... [ OK ]
+Test websocket listener close accept...         [ OK ]
+Test websocket listener unaccepted upgrade...   [ OK ]
+SUCCESS: No unit tests have failed.
+RESULT: PASS (websocket_test)
+=== RUN wssfile_test ===
+SUCCESS: No unit tests have failed.
+RESULT: PASS (wssfile_test)
+=== RUN cplusplus_pair ===
+Pass.
+RESULT: PASS (cplusplus_pair)
+SUMMARY: pass=36 fail=2

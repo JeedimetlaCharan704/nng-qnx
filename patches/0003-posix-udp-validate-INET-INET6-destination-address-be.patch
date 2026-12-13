@@ -1,0 +1,34 @@
+From 8b4577cfc37cac2d69740f017fbc5f3e2045ae05 Mon Sep 17 00:00:00 2001
+From: root <root@LAPTOP-QU7SIEBA.localdomain>
+Date: Sun, 13 Dec 2026 12:26:58 +0000
+Subject: [PATCH 3/5] posix/udp: validate INET/INET6 destination address before
+ send
+
+---
+ src/platform/posix/posix_udp.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/src/platform/posix/posix_udp.c b/src/platform/posix/posix_udp.c
+index 91e8ee4..dfab884 100644
+--- a/src/platform/posix/posix_udp.c
++++ b/src/platform/posix/posix_udp.c
+@@ -240,10 +240,14 @@ nni_posix_udp_dosend(nni_plat_udp *udp)
+ 		unsigned niov;
+ 		nni_iov *aiov;
+ 
++		nng_sockaddr *dst = nni_aio_get_input(aio, 0);
+ 		nni_aio_get_iov(aio, &niov, &aiov);
+ 		NNI_ASSERT(niov <= NNI_AIO_MAX_IOV);
+-		if ((salen = nni_posix_nn2sockaddr(
+-		         &ss, nni_aio_get_input(aio, 0))) < 1) {
++		if ((dst == NULL) ||
++		    ((dst->s_family != NNG_AF_INET) &&
++		        (dst->s_family != NNG_AF_INET6))) {
++			rv = NNG_EADDRINVAL;
++		} else if ((salen = nni_posix_nn2sockaddr(&ss, dst)) < 1) {
+ 			rv = NNG_EADDRINVAL;
+ 		} else {
+ #ifdef NNG_HAVE_SENDMSG
+-- 
+2.53.0
+

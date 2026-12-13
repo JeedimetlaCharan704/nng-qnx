@@ -1,0 +1,13 @@
+{
+  "target": "QNX 8.0.0 2026/10/30-09:10:05EDT (x86pc)",
+  "nng_version": "2.2.0dev",
+  "cycles_per_sec": 2496218798,
+  "scenarios": [
+    {"name": "inproc_idle", "url": "inproc://rt_bench_idle", "iters": 5000, "msg_size": 64, "cpu_hog": false, "prio": 10, "init_at_prio": false, "min_us": 15.527, "p50_us": 72.588, "p95_us": 227.853, "p99_us": 435.479, "p999_us": 780.250, "max_us": 1253.711, "mean_us": 90.316, "msg_per_sec": 10991.3},
+    {"name": "inproc_load_sched_rr", "url": "inproc://rt_bench_load_rr", "iters": 1000, "msg_size": 64, "cpu_hog": true, "prio": 10, "init_at_prio": false, "min_us": 15858.232, "p50_us": 17006.123, "p95_us": 32004.187, "p99_us": 37067.961, "p999_us": 47753.599, "max_us": 48979.492, "mean_us": 19836.590, "msg_per_sec": 50.4},
+    {"name": "inproc_load_fifo_app", "url": "inproc://rt_bench_load_f1", "iters": 1000, "msg_size": 64, "cpu_hog": true, "prio": 25, "init_at_prio": false, "min_us": 3874.935, "p50_us": 4145.514, "p95_us": 8049.638, "p99_us": 8994.531, "p999_us": 9943.150, "max_us": 15936.414, "mean_us": 4905.727, "msg_per_sec": 203.7},
+    {"name": "inproc_load_fifo_all", "url": "inproc://rt_bench_load_f2", "iters": 3000, "msg_size": 64, "cpu_hog": true, "prio": 25, "init_at_prio": true, "min_us": 20.599, "p50_us": 27.141, "p95_us": 40.865, "p99_us": 119.293, "p999_us": 257.918, "max_us": 404.344, "mean_us": 28.906, "msg_per_sec": 34190.7},
+    {"name": "ipc_unix_64b", "url": "ipc:///tmp/nng_rt_bench.ipc", "iters": 3000, "msg_size": 64, "cpu_hog": false, "prio": 20, "init_at_prio": true, "min_us": 80.907, "p50_us": 332.819, "p95_us": 765.881, "p99_us": 1094.298, "p999_us": 2265.487, "max_us": 5620.041, "mean_us": 384.286, "msg_per_sec": 2596.7},
+    {"name": "tcp_loopback_64b", "url": "tcp://127.0.0.1:19455", "iters": 3000, "msg_size": 64, "cpu_hog": false, "prio": 20, "init_at_prio": true, "min_us": 113.614, "p50_us": 424.566, "p95_us": 1283.267, "p99_us": 2445.369, "p999_us": 5304.366, "max_us": 6870.132, "mean_us": 559.565, "msg_per_sec": 1780.9}
+  ]
+}

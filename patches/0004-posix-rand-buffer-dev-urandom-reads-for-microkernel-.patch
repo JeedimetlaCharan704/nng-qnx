@@ -1,0 +1,105 @@
+From 09e66dca44708dd81f217ccc96d9a0e99f0cfa6d Mon Sep 17 00:00:00 2001
+From: root <root@LAPTOP-QU7SIEBA.localdomain>
+Date: Sun, 13 Dec 2026 12:26:58 +0000
+Subject: [PATCH 4/5] posix/rand: buffer /dev/urandom reads for microkernel IPC
+ efficiency
+
+---
+ src/platform/posix/posix_rand_urandom.c | 53 ++++++++++++++++++-------
+ 1 file changed, 38 insertions(+), 15 deletions(-)
+
+diff --git a/src/platform/posix/posix_rand_urandom.c b/src/platform/posix/posix_rand_urandom.c
+index 32ea6a5..2c54ac5 100644
+--- a/src/platform/posix/posix_rand_urandom.c
++++ b/src/platform/posix/posix_rand_urandom.c
+@@ -7,6 +7,7 @@
+ // found online at https://opensource.org/licenses/MIT.
+ //
+ 
++#include <errno.h>
+ #include <fcntl.h>
+ #include <pthread.h>
+ #include <stdint.h>
+@@ -16,30 +17,50 @@
+ 
+ #include "core/nng_impl.h"
+ 
+-// The historic /dev/urandom device.  This is not as a good as
+-// a system call, since file descriptor attacks are possible,  and it may
+-// need special permissions. Modern advice is to always use /dev/urandom
+-// unless you have very particular reasons for doing otherwise.
+-// If you're in this code base, you're probably on either an ancient OS,
+-// or one of the off-beat ones that hasn't updated for support with
+-// arc4random or getrandom.
+-
+-// We could use ISAAC or something like that to seed it only once,
+-// but instead we just keep our file descriptor open.  This will have
+-// the apparent effect of leaking these file descriptors across fork.
++// Buffered /dev/urandom reader.  On microkernel OSes such as QNX, each read()
++// on /dev/urandom sends an IPC message to the random resource manager, so
++// batching reads into a 4 KiB pool avoids per-uint32_t IPC overhead while
++// preserving /dev/urandom CSPRNG output and fork safety via pid tracking.
+ 
+ static int             urandom_fd   = -1;
+ static pthread_mutex_t urandom_lock = PTHREAD_MUTEX_INITIALIZER;
++static uint32_t        rand_pool[1024];
++static size_t          rand_idx     = 1024;
++static pid_t           rand_pid     = 0;
+ 
+ #ifndef O_CLOEXEC
+ #define O_CLOEXEC 0u
+ #endif
+ 
++static void
++refill_pool_locked(int fd)
++{
++	uint8_t *dst = (uint8_t *) rand_pool;
++	size_t   rem = sizeof(rand_pool);
++
++	while (rem > 0) {
++		ssize_t n = read(fd, dst, rem);
++		if (n < 0) {
++			if (errno == EINTR) {
++				continue;
++			}
++			nni_panic("failed reading /dev/urandom");
++		}
++		if (n == 0) {
++			nni_panic("unexpected EOF reading /dev/urandom");
++		}
++		dst += (size_t) n;
++		rem -= (size_t) n;
++	}
++	rand_idx = 0;
++}
++
+ uint32_t
+ nni_random(void)
+ {
+ 	int      fd;
+ 	uint32_t val;
++	pid_t    pid = getpid();
+ 
+ 	(void) pthread_mutex_lock(&urandom_lock);
+ 	if ((fd = urandom_fd) == -1) {
+@@ -49,10 +70,12 @@ nni_random(void)
+ 		}
+ 		urandom_fd = fd;
+ 	}
++	if ((rand_pid != pid) || (rand_idx >= (sizeof(rand_pool) / sizeof(rand_pool[0])))) {
++		refill_pool_locked(fd);
++		rand_pid = pid;
++	}
++	val = rand_pool[rand_idx++];
+ 	(void) pthread_mutex_unlock(&urandom_lock);
+ 
+-	if (read(fd, &val, sizeof(val)) != sizeof(val)) {
+-		nni_panic("failed reading /dev/urandom");
+-	}
+ 	return (val);
+-}
+\ No newline at end of file
++}
+-- 
+2.53.0
+

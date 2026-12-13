@@ -1,0 +1,15 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+QNX Real-Time NNG Benchmark (ClockCycles cps=2496218798 Hz)
+Target: QNX 8.0.0 2026/10/30-09:10:05EDT (x86pc) | NNG 2.2.0dev
+-------------------------------------------------------------------------------------------------
+Scenario                 Iters   Min(us)   p50(us)   p95(us)   p99(us) p99.9(us)   Max(us)      Msg/s
+-------------------------------------------------------------------------------------------------
+inproc_idle               5000     15.53     72.59    227.85    435.48    780.25   1253.71      10991
+inproc_load_sched_rr      1000  15858.23  17006.12  32004.19  37067.96  47753.60  48979.49         50
+inproc_load_fifo_app      1000   3874.93   4145.51   8049.64   8994.53   9943.15  15936.41        204
+inproc_load_fifo_all      3000     20.60     27.14     40.87    119.29    257.92    404.34      34191
+ipc_unix_64b              3000     80.91    332.82    765.88   1094.30   2265.49   5620.04       2597
+tcp_loopback_64b          3000    113.61    424.57   1283.27   2445.37   5304.37   6870.13       1781
